@@ -11,7 +11,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 echo "🔢 Auto-bumping version for push…"
 npm run bump-version
 
-git add package.json package-lock.json src/data/projectState.ts
+git add package.json package-lock.json src/data/projectState.ts public/sw.js
 
 if git diff --cached --quiet; then
   exit 0
