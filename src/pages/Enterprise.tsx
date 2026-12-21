@@ -16,7 +16,7 @@ const ROADMAP_SAMPLE = [
 ];
 
 export default function Enterprise() {
-  usePageMeta('Enterprise', 'Status page, roadmap, referral program, AI strategist, and enterprise security features.');
+  usePageMeta('Enterprise', 'Preview status page and sample roadmap. Referral payouts and carbon credits are not offered.');
 
   const roadmap = ROADMAP_SAMPLE;
   const [aiQuestion, setAiQuestion] = useState('');
@@ -57,7 +57,7 @@ export default function Enterprise() {
             <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-surface border border-border">
               <span className="text-sm font-medium">{item.title}</span>
               <div className="flex items-center gap-3">
-                <span className="text-xs text-muted">{item.votes} votes</span>
+                <span className="text-xs text-muted">{item.votes} sample votes</span>
                 <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-accent/10 text-accent">{item.status}</span>
               </div>
             </div>
@@ -80,11 +80,11 @@ export default function Enterprise() {
       <div className="grid md:grid-cols-2 gap-4">
         <Card className="glass-panel">
           <CardTitle className="flex items-center gap-2"><Gift className="w-4 h-4 text-accent" /> Referral Program</CardTitle>
-          <p className="text-sm text-muted">Earn 5,000 sats per referral. Code: <strong className="text-accent font-mono">TADBIT</strong></p>
+          <p className="text-sm text-muted">Not available. This preview does not pay referral sats and has no referral code.</p>
         </Card>
         <Card className="glass-panel">
           <CardTitle className="flex items-center gap-2"><Leaf className="w-4 h-4 text-green" /> Carbon Offset</CardTitle>
-          <p className="text-sm text-muted">Offset campaign carbon via Bitcoin mining credits.</p>
+          <p className="text-sm text-muted">Not available. This preview does not sell carbon offsets or mining credits.</p>
         </Card>
       </div>
 

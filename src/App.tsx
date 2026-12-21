@@ -55,6 +55,7 @@ const Platforms        = lazy(() => import('./pages/Platforms'));
 const PlatformDetail   = lazy(() => import('./pages/PlatformDetail'));
 const BuyAds           = lazy(() => import('./pages/BuyAds'));
 const ThankYou         = lazy(() => import('./pages/ThankYou'));
+const Receipts         = lazy(() => import('./pages/Receipts'));
 const GeoTargeting     = lazy(() => import('./pages/GeoTargeting'));
 const CommandMenu            = lazy(() => import('./components/CommandMenu'));
 const KeyboardShortcutsHelp = lazy(() => import('./components/KeyboardShortcutsHelp'));
@@ -122,6 +123,7 @@ function RoutedPages({ currency, rates }: { currency: string; rates: Record<stri
         <Route path="/bolt12"      element={<Bolt12Info />} />
         <Route path="/pitch"         element={<Pitch />} />
         <Route path="/thank-you"    element={<ThankYou />} />
+        <Route path="/receipt"    element={<Receipts />} />
         <Route path="/intelligence"  element={<Intelligence />} />
         <Route path="/integrations"  element={<Integrations />} />
         <Route path="/enterprise"    element={<Enterprise />} />

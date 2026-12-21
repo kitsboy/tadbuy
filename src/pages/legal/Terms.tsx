@@ -121,7 +121,7 @@ export default function Terms() {
           <Sub title="4.3 Taxes">
             <p>
               You are solely responsible for determining and paying any taxes arising from your use
-              of Tadbuy. The Company does not withhold or remit taxes on your behalf.
+              of Tadbuy. Tadbuy does not withhold or remit taxes on your behalf.
             </p>
           </Sub>
         </Section>

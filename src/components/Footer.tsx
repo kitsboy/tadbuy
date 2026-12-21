@@ -3,8 +3,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import {
   Twitter,
   Zap,
-  ChevronDown,
-  ChevronUp,
   Heart,
   Briefcase,
   ShieldAlert,
@@ -22,16 +20,6 @@ import { Button } from './ui';
 import { BITCOIN_ADDRESS, LIGHTNING_ADDRESS, LIGHTNING_URI, APP_VERSION, TWITTER_HANDLE, SUPPORT_EMAIL } from '@/constants';
 import { BlockHeightTicker } from '@/components/widgets/BlockHeightTicker';
 import { SafeLink } from '@/components/SafeLink';
-
-const JOBS = [
-  { title: "Senior DevOps Engineer", desc: "Scale our containerized infrastructure on Cloud Run.", tag: "Remote" },
-  { title: "Site Reliability Engineer (SRE)", desc: "Ensure 99.99% uptime for our Lightning nodes.", tag: "Remote" },
-  { title: "Cloud Infrastructure Architect", desc: "Design secure, scalable multi-cloud deployments.", tag: "Remote" },
-  { title: "DevOps Security Specialist", desc: "Harden our CI/CD pipelines and production environments.", tag: "Remote" },
-  { title: "Platform Engineer", desc: "Build developer tools for our internal teams.", tag: "Remote" },
-  { title: "Network Operations Engineer", desc: "Optimize Lightning Network routing and node performance.", tag: "Remote" },
-  { title: "Automation Engineer", desc: "Automate infrastructure provisioning and monitoring.", tag: "Remote" },
-];
 
 const NAV_GROUPS = [
   {
@@ -63,6 +51,7 @@ const NAV_GROUPS = [
       { label: 'PPQ Intelligence', to: '/intelligence' },
       { label: 'Enterprise', to: '/enterprise' },
       { label: 'BETA Status', to: '/beta' },
+      { label: 'Receipts', to: '/receipt' },
       { label: 'Changelog', to: '/changelog' },
       { label: 'Compare DSPs', to: '/compare' },
     ],
@@ -71,7 +60,6 @@ const NAV_GROUPS = [
 
 export default function Footer() {
   const [showQR, setShowQR] = useState(false);
-  const [showJobs, setShowJobs] = useState(false);
   const [copied, setCopied] = useState(false);
   const [emailFocused, setEmailFocused] = useState(false);
   const [emailValue, setEmailValue] = useState('');
@@ -289,48 +277,17 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Jobs card */}
           <div className="lg:col-span-3">
-            <button
-              onClick={() => setShowJobs(!showJobs)}
-              className="group flex w-full items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-accent/30 hover:bg-white/[0.04]"
-            >
+            <div className="flex w-full items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4">
               <div className="flex items-center gap-3">
                 <div className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent">
                   <Briefcase className="w-4 h-4" />
-                  <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-green animate-pulse" />
                 </div>
                 <div className="text-left">
-                  <div className="text-sm font-bold text-white">Join the Team</div>
-                  <div className="text-[11px] text-muted">{JOBS.length} open roles · Remote</div>
+                  <div className="text-sm font-bold text-white">Jobs</div>
+                  <div className="text-[11px] text-muted">No open roles. Tadbuy is not hiring.</div>
                 </div>
               </div>
-              {showJobs ? <ChevronUp className="w-4 h-4 text-zinc-400" /> : <ChevronDown className="w-4 h-4 text-zinc-400" />}
-            </button>
-
-            <div
-              className={cn(
-                'mt-2 space-y-2 overflow-hidden transition-all duration-300',
-                showJobs ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
-              )}
-            >
-              {JOBS.map((job) => (
-                <a
-                  key={job.title}
-                  href={`mailto:hello@giveabit.io?subject=Application for ${job.title}`}
-                  className="group block rounded-lg border border-white/5 bg-white/[0.02] p-3 transition-all hover:border-accent/40 hover:bg-white/[0.04]"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="text-sm font-bold text-white group-hover:text-accent transition-colors">
-                      {job.title}
-                    </div>
-                    <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
-                      {job.tag}
-                    </span>
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-muted leading-relaxed">{job.desc}</div>
-                </a>
-              ))}
             </div>
           </div>
         </div>

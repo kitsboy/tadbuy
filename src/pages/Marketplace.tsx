@@ -21,6 +21,8 @@ import { usePlacementRequests } from '@/hooks/usePlacementRequests';
 import { TrustProofMoments } from '@/components/trust/TrustProofMoments';
 import { ArtMarketplaceScene } from '@/components/illustrations';
 import { PreviewReadinessPanel } from '@/components/PreviewReadinessPanel';
+import { SUPPORT_EMAIL } from '@/constants';
+import { Link } from 'react-router-dom';
 
 const PLATFORM_TABS = ["All", ...MARKETPLACE_PLATFORM_TYPES] as const;
 type PlatformTab = typeof PLATFORM_TABS[number];
@@ -414,6 +416,17 @@ export default function Marketplace() {
         </div>
 
         <PreviewReadinessPanel compact />
+
+        <section className="rounded-2xl border border-accent/40 bg-accent/5 p-4 sm:p-5" data-testid="live-offer-empty" aria-label="Live placements">
+          <p className="text-sm font-bold text-text">Live placements · none yet</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted">
+            A live row will name the placement, the price in USD, and how to ask for an invoice. Nothing on this page is for sale. The cards below are samples.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold">
+            <a className="text-accent hover:underline" href={`mailto:${SUPPORT_EMAIL}?subject=Tadbuy%20placement%20question`}>Ask what we can place</a>
+            <Link className="text-accent hover:underline" to="/receipt">Receipts</Link>
+          </div>
+        </section>
 
         <div className="rounded-2xl border border-blue/30 bg-blue/5 p-4 sm:p-5" data-testid="marketplace-sample-notice">
           <div className="flex items-start gap-3">

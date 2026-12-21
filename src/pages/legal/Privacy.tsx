@@ -30,14 +30,16 @@ export default function Privacy() {
         <Shield className="w-8 h-8 text-accent shrink-0" />
         <div>
           <h1 className="text-3xl font-bold text-text">Privacy Policy</h1>
-          <p className="text-muted text-sm mt-1">Last updated: September 13, 2026</p>
+          <p className="text-muted text-sm mt-1">Last updated: December 21, 2026</p>
         </div>
       </div>
 
+      <div className="bg-card border border-amber-500/30 rounded-xl p-4 text-sm text-muted leading-relaxed">
+        <strong className="text-text">This preview does not collect campaign data.</strong> This build does not create accounts, sign you in, take campaign payments, or store creatives, impressions, or clicks. The sections below describe a future service. They are not a list of data this preview collects.
+      </div>
+
       <div className="bg-card border border-accent/20 rounded-xl p-4 text-sm text-muted leading-relaxed">
-        <strong className="text-accent">Your privacy matters.</strong> Tadbuy collects only what
-        we need to operate the platform. We do not sell your personal data — ever. This policy
-        explains what we collect, why, and how you can exercise your rights.
+        <strong className="text-accent">Your privacy matters.</strong> We do not sell personal data. The sections below explain what a future Tadbuy service would collect, why, and how you could exercise your rights. This preview does not do that collection.
       </div>
 
       <div className="bg-card border border-border rounded-xl p-6 space-y-8">

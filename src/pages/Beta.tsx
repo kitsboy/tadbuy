@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { FlaskConical, Server, Smartphone, Bitcoin, Shield, ExternalLink } from 'lucide-react';
 import { Card, CardTitle, Button } from '@/components/ui';
 import { Badge } from '@/components/ui/Badge';
-import { Progress } from '@/components/ui/Progress';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PageShell } from '@/components/PageShell';
 import { ConsumerWorkflow } from '@/components/ConsumerWorkflow';
@@ -31,9 +30,9 @@ export default function Beta() {
     >
 
       <Card>
-        <CardTitle>Published product roadmap</CardTitle>
-        <Progress value={24} max={24} showLabel variant="accent" />
-        <p className="text-xs text-muted mt-2">Feature-batch counts describe shipped interface work, not live payment, inventory, delivery, or marketplace readiness.</p>
+        <CardTitle>Interface batches in this preview</CardTitle>
+        <p className="text-sm font-bold text-text">24 of 24 interface batches are in this build.</p>
+        <p className="text-xs text-muted mt-2">That count is interface work only. It is not payment readiness, inventory, delivery, or a finished product.</p>
       </Card>
 
       <PreviewReadinessPanel />

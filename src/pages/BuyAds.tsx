@@ -325,8 +325,8 @@ export default function BuyAds({ currency = 'USD', rate = 0, symbol = '$' }: { c
 
       <div id="campaign-builder" className="mb-8 flex flex-col justify-between gap-4 scroll-mt-24 px-safe md:flex-row md:items-center">
         <div className="min-w-0">
-          <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Campaign planning preview</h2>
-          <p className="mb-3 mt-1 text-sm text-muted sm:text-base">Plan a campaign concept, creative, and distribution path. No payment, vendor order, or publication is created here.</p>
+          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">Campaign planning preview</h1>
+          <p className="mb-3 mt-1 text-sm text-muted sm:text-base">Plan a campaign concept, creative, and distribution path. No payment, vendor order, or publication is created here. <Link to="/marketplace" className="font-semibold text-accent hover:underline">See sample placements</Link></p>
           <CurrencyDisplay sats={Math.round(btcAmount * 100_000_000)} btcRate={rate} fiatSymbol={symbol} />
         </div>
         <div aria-hidden className="pointer-events-none hidden shrink-0 select-none items-center lg:flex">

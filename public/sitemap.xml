@@ -32,6 +32,13 @@
     <priority>0.9</priority>
   </url>
 
+  <url>
+    <loc>https://tadbuy.giveabit.io/receipt</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- Publisher Portal -->
   <url>
     <loc>https://tadbuy.giveabit.io/publisher</loc>

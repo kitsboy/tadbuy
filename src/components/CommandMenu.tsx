@@ -29,6 +29,7 @@ const COMMAND_ACTIONS = [
   { id: 'docs', name: 'Documentation', icon: BookOpen, path: '/docs', group: 'Developer' },
   { id: 'pitch', name: 'Investor Pitch', icon: Presentation, path: '/pitch', group: 'Info' },
   { id: 'beta', name: 'BETA Status', icon: FlaskConical, path: '/beta', group: 'Info' },
+  { id: 'receipts', name: 'Receipts', icon: Receipt, path: '/receipt', group: 'Info' },
   { id: 'intel', name: 'PPQ Intelligence', icon: Brain, path: '/intelligence', group: 'Info' },
   { id: 'integrations', name: 'Integrations', icon: Plug, path: '/integrations', group: 'Info' },
   { id: 'enterprise', name: 'Enterprise', icon: Shield, path: '/enterprise', group: 'Info' },

@@ -13,14 +13,8 @@ interface Notification {
   read: boolean;
 }
 
-// ── Mock data ─────────────────────────────────────────────────────────────────
-const MOCK_NOTIFICATIONS: Notification[] = [
-  { id: 1, type: 'success', title: 'Campaign Live',       body: '"Bitcoin Summer" is now live and running.',      time: '2m ago',  read: false },
-  { id: 2, type: 'success', title: 'Payment Received',    body: '₿0.0025 received for campaign top-up.',          time: '18m ago', read: false },
-  { id: 3, type: 'warning', title: 'Low Balance Warning', body: 'Wallet balance below 5,000 sats. Top up soon.',  time: '1h ago',  read: false },
-  { id: 4, type: 'info',    title: 'New Bid on Slot',     body: 'Someone outbid you on "Nostr Client Sidebar".',        time: '3h ago',  read: true  },
-  { id: 5, type: 'success', title: 'Placement Approved',  body: 'A Bitcoin education site approved your placement request.', time: '1d ago',  read: true  },
-];
+// No live alerts exist in this preview. Do not seed campaign, payment, or bid events.
+const NOTIFICATIONS: Notification[] = [];
 
 // ── Dot colour map ────────────────────────────────────────────────────────────
 const TYPE_COLOR: Record<NotificationType, string> = {
@@ -31,7 +25,7 @@ const TYPE_COLOR: Record<NotificationType, string> = {
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export function NotificationCenter() {
-  const [notifications, setNotifications] = useState<Notification[]>(MOCK_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState<Notification[]>(NOTIFICATIONS);
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -104,7 +98,7 @@ export function NotificationCenter() {
             {allRead ? (
               /* Empty state */
               <li className="px-4 py-6 text-center text-[12px] text-muted">
-                You're all caught up ✓
+                No notifications. This preview does not run campaigns, take payments, or send alerts.
               </li>
             ) : (
               notifications.map(n => (
