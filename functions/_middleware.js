@@ -33,6 +33,7 @@ const KNOWN_ROUTES = [
   /^\/ppq\/?$/,
   /^\/bolt12\/?$/,
   /^\/beta\/?$/,
+  /^\/receipt\/?$/,
   /^\/health\/?$/,
   /^\/changelog\/?$/,
   /^\/platforms\/?$/,
