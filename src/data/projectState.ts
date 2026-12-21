@@ -7,9 +7,9 @@
  * a reader cannot check.
  */
 export const PROJECT_STATE = {
-  version: 'v5.0.235',
+  version: 'v5.0.236',
   phase: 'BETA' as const,
-  lastSynced: '2026-11-15',
+  lastSynced: '2026-12-21',
   liveUrl: 'https://tadbuy.giveabit.io',
   repo: 'https://github.com/kitsboy/tadbuy',
 
