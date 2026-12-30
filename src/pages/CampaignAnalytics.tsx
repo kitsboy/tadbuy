@@ -5,6 +5,8 @@ import { useApiFetch } from '@/hooks/useApiFetch';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui';
 import { motion } from "motion/react";
+import NumberFlow from '@number-flow/react';
+import { numberFlowTiming } from "@/lib/motion";
 import { Card, CardTitle } from "@/components/ui";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend } from "recharts";
 import { LiveImpressionTicker } from '@/components/widgets/LiveImpressionTicker';
@@ -107,10 +109,10 @@ export default function CampaignAnalytics() {
       {data && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Impressions', value: data.impressions.toLocaleString() },
-            { label: 'Clicks', value: data.clicks.toLocaleString() },
-            { label: 'CTR', value: `${data.ctr.toFixed(2)}%` },
-            { label: 'Spend', value: `${data.spendSats.toLocaleString()} sats` },
+            { label: 'Impressions', value: <NumberFlow value={data.impressions} format={{ maximumFractionDigits: 0 }} transformTiming={numberFlowTiming.transform} opacityTiming={numberFlowTiming.opacity} className="tabular-nums" /> },
+            { label: 'Clicks', value: <NumberFlow value={data.clicks} format={{ maximumFractionDigits: 0 }} transformTiming={numberFlowTiming.transform} opacityTiming={numberFlowTiming.opacity} className="tabular-nums" /> },
+            { label: 'CTR', value: <NumberFlow value={data.ctr} suffix="%" format={{ maximumFractionDigits: 2 }} transformTiming={numberFlowTiming.transform} opacityTiming={numberFlowTiming.opacity} className="tabular-nums" /> },
+            { label: 'Spend', value: <NumberFlow value={data.spendSats} suffix=" sats" format={{ maximumFractionDigits: 0 }} transformTiming={numberFlowTiming.transform} opacityTiming={numberFlowTiming.opacity} className="tabular-nums" /> },
           ].map(stat => (
             <Card key={stat.label} className="glass-panel p-3">
               <div className="text-[10px] text-muted uppercase font-bold">{stat.label}</div>

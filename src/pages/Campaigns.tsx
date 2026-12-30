@@ -3,6 +3,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { PageShell } from '@/components/PageShell';
 import { ArtCampaignScene } from '@/components/illustrations';
 import { motion, AnimatePresence } from "motion/react";
+import { spring } from "@/lib/motion";
 import { Card, Button, Modal, CardTitle, FormGroup, Label, Select, InfoTooltip } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
@@ -361,10 +362,15 @@ export default function Campaigns() {
             </thead>
             <tbody>
               {sortedCampaigns.map(c => (
-                <tr key={c.id} className={cn(
-                  "hover:bg-accent/5 transition-colors group border-b border-border/50",
-                  selectedIds.includes(c.id) && "bg-accent/5"
-                )}>
+                <motion.tr
+                  key={c.id}
+                  layout
+                  transition={spring.soft}
+                  className={cn(
+                    "hover:bg-accent/5 transition-colors group border-b border-border/50",
+                    selectedIds.includes(c.id) && "bg-accent/5"
+                  )}
+                >
                   <td className="p-4">
                     <input
                       type="checkbox"
@@ -496,7 +502,7 @@ export default function Campaigns() {
                       )}
                     </div>
                   </td>
-                </tr>
+                </motion.tr>
               ))}
             </tbody>
           </table>
